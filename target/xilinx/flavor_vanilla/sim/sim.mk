@@ -42,7 +42,7 @@ $(CAR_XIL_SIM_DIR)/ips/%_ex/questa/compile.do:
 
 # Generate generic Xilinx simulation libraries
 $(CAR_XIL_SIM_SIMLIB_PATH)/modelsim.ini:
-	cd $(CAR_XIL_SIM_DIR) && $(vivado_env_sim) vitis-2022.1 vivado -nojournal -mode batch -source setup_simulation.tcl -tclargs "compile_simlib"
+	cd $(CAR_XIL_SIM_DIR) && $(vivado_env_sim) vitis_hls vivado -nojournal -mode batch -source setup_simulation.tcl -tclargs "compile_simlib"
 
 # Export IPs simulation models
 $(CAR_XIL_SIM_DIR)/ips/%/questa/compile.do:

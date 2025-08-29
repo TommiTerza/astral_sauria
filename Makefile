@@ -6,5 +6,6 @@
 
 CAR_ROOT ?= $(shell pwd)
 BENDER   ?= bender -d $(CAR_ROOT)
+CHS_SW_GCC_BINROOT = /software/riscv/riscv64-multilib-newlib/bin
 
 include carfield.mk

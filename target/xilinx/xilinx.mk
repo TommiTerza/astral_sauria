@@ -10,7 +10,7 @@
 # Makefile variables (user inputs are in capital letters)
 #
 
-VIVADO ?= vivado
+VIVADO ?= vivado vitis_hls
 
 XILINX_PROJECT ?= carfield
 # XILINX_FLAVOR in {vanilla,bd} see carfield_bd.mk

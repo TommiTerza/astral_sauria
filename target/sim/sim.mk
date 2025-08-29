@@ -13,7 +13,7 @@ TBENCH ?= tb_astral
 # Forward relevant Hyperbus targets
 $(HYP_ROOT)/models/s27ks0641/s27ks0641.v:
 	@echo "[PULP] Fetch Hyperbus model"
-	@$(MAKE) -C $(HYP_ROOT) models/s27ks0641 > /dev/null
+	@$(MAKE) -C $(HYP_ROOT) models/s27ks0641
 
 $(CAR_TGT_DIR)/sim/models/s27ks0641.sdf: $(HYP_ROOT)/models/s27ks0641/s27ks0641.v
 	mkdir -p $(dir $@)
