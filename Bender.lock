@@ -106,10 +106,10 @@ packages:
       Git: https://github.com/AlSaqr-platform/can_bus.git
     dependencies: []
   cheshire:
-    revision: b3bb66bc3d4ca2b691061e060d93f0231aa132f0
-    version: null
+    revision: 68a7836c0f8998581808efb561bd2fc275a95323
+    version: 0.2.0
     source:
-      Git: https://github.com/pulp-platform/cheshire.git
+      Git: https://github.com/pulp-platform/cheshire
     dependencies:
     - apb_uart
     - axi
@@ -470,8 +470,8 @@ packages:
     - register_interface
     - tech_cells_generic
   register_interface:
-    revision: 5daa85d164cf6b54ad061ea1e4c6f3624556e467
-    version: 0.4.5
+    revision: 8e8c209ea559d3b54f45cf30fcce95ce70ff5e49
+    version: 0.4.6
     source:
       Git: https://github.com/pulp-platform/register_interface.git
     dependencies:
@@ -495,6 +495,13 @@ packages:
     dependencies:
     - common_cells
     - tech_cells_generic
+  sauria_demo:
+    revision: 3e0ec733e0f8dba92c7136518bbf47571a20e9f1
+    version: null
+    source:
+      Git: https://github.com/vlsi-lab/SAURIA-CHESHIRE.git
+    dependencies:
+    - cheshire
   scm:
     revision: 74426dee36f28ae1c02f7635cf844a0156145320
     version: null

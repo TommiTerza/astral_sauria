@@ -27,6 +27,7 @@ CAR_XIL_DIR := $(CAR_TGT_DIR)/xilinx
 CAR_SIM_DIR := $(CAR_TGT_DIR)/sim
 SECD_ROOT ?= $(shell $(BENDER) path opentitan)
 HYP_ROOT    := $(shell $(BENDER) path hyperbus)
+SAURIA_ROOT := $(shell $(BENDER) path sauria_demo)
 
 # Questasim
 CAR_VSIM_DIR := $(CAR_TGT_DIR)/sim/vsim
@@ -72,7 +73,8 @@ isolde-nonfree-init:
 # Cheshire, host domain
 CHS_ROOT ?= $(shell $(BENDER) path cheshire)
 # Include cheshire's makefrag only if the dependency was cloned
--include $(CHS_ROOT)/cheshire.mk
+# -include $(CHS_ROOT)/cheshire.mk
+-include $(SAURIA_ROOT)/sauria_demo.mk
 CHS_BOOTMODE ?= 0 # default passive bootmode
 CHS_PRELMODE ?= 1 # default serial link preload
 CHS_BINARY   ?=
@@ -159,10 +161,10 @@ endif
 
 ## @section Carfield platform SW build
 include $(CAR_SW_DIR)/sw.mk
-.PHONY: chs-sw-build
+.PHONY: sauria-chs-sw-build
 ## Build the host domain (Cheshire) SW libraries and generates an archive (`libcheshire.a`)
 ## available for Carfield as static library at link time.
-chs-sw-build: chs-sw-all
+sauria-chs-sw-build: sauria-chs-sw
 
 .PHONY: isolde-sw-build
 ## Builds carfield application SW and specific libraries. It links against `libcheshire.a`.
@@ -193,7 +195,7 @@ pulpd-sw-build: pulpd-sw-init
 ## Initialize Carfield HW. This step takes care of the generation of the missing hardware or the
 ## update of default HW configurations in some of the domains. See the two prerequisite's comment
 ## for more information.
-isolde-hw-init: chs-hw-init $(SECD_HW_INIT)
+isolde-hw-init: sauria-demo-hw-all
 
 ## @section Carfield platform PCRs generation
 .PHONY: regenerate_soc_regs

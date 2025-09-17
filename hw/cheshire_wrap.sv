@@ -272,7 +272,7 @@ for (genvar i = 0; i < NumSyncRegSlv; i++) begin: gen_ext_reg_sync
   assign ext_reg_rsp[i]       = reg_ext_slv_rsp_i[i];
 end
 
-cheshire_soc #(
+sauria_demo_soc #(
   .Cfg               ( Cfg                        ),
   .ExtHartinfo       ( '0                         ),
   .axi_ext_llc_req_t ( cheshire_axi_ext_llc_req_t ),
@@ -283,7 +283,7 @@ cheshire_soc #(
   .axi_ext_slv_rsp_t ( cheshire_axi_ext_slv_rsp_t ),
   .reg_ext_req_t     ( cheshire_reg_ext_req_t     ),
   .reg_ext_rsp_t     ( cheshire_reg_ext_rsp_t     )
-) i_cheshire_soc     (
+) i_sauria_demo_soc     (
   .clk_i      ,
   .rst_ni     ,
   .test_mode_i,
