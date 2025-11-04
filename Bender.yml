@@ -11,7 +11,8 @@ package:
     - "Yvan Tortorella <yvan.tortorella@unibo.it>"
 
 dependencies:
-  sauria_demo:        { git: https://github.com/vlsi-lab/SAURIA-CHESHIRE.git,           rev: main                                 }
+  cheshire:           { git: https://github.com/pulp-platform/cheshire.git,             version: 0.2.0                                }
+  sauria_demo:        { git: https://github.com/vlsi-lab/SAURIA-CHESHIRE.git,           rev: main                                     }
   register_interface: { git: https://github.com/pulp-platform/register_interface.git,   version: 0.4.3                                }
   axi:                { git: https://github.com/pulp-platform/axi.git,                  version: 0.39.6                               }
   hyperbus:           { git: https://github.com/pulp-platform/hyperbus.git,             rev: 841deb9d821b63bf05a1c85d3a4746352a8bcae2 } # branch: aottaviano/nonfree
